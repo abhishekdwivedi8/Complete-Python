@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+ENV/
+
+# Sensitive - API Keys & Secrets
+config.py
+*.env
+.env
+.env.local
+api.py
+External Libraries/api.py
+Projects/Personal Assistant/main.py
+
+# Project folders
+Major Project(VidSnap AI)/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

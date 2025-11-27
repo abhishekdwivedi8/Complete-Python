@@ -1,0 +1,33 @@
+The  name is Radha Rani and email is radhakrishn@mere.com
+
+
+
+
+
+
+
+
+                                   Index.html copied content
+---------------------------------------------------------------------------------------------------------
+
+
+<li>The Marks of Shree Radha Rani Pyari: {{marks['Radha']}}</li>
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radha Template Inheritance</title>
+</head>
+<body>
+    <ul>
+        <li>The Marks of Shree Radha Rani Pyari: {{marks['Radha']}}</li>
+        <li>The Marks of Shree Kanahiya Pyare : {{marks['Krishn']}}</li>
+        <li>The Marks of Shree Sita Ji Pyari : {{marks['Sita']}}</li>
+        <li>The Marks of Shree Ram Ji Pyare : {{marks['Ram']}}</li>
+        <li>The Marks of Shree Lakshman Ji Pyare : {{marks['Lakshman']}}</li>
+    </ul>
+</body>
+</html> -->
+
+

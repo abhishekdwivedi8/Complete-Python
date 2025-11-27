@@ -1,0 +1,12 @@
+{
+  "args": {}, 
+  "headers": {
+    "Accept": "*/*", 
+    "Accept-Encoding": "gzip, deflate, zstd", 
+    "Host": "httpbin.org", 
+    "User-Agent": "python-requests/2.32.5", 
+    "X-Amzn-Trace-Id": "Root=1-690e2958-65020dd15493de270166d7cf"
+  }, 
+  "origin": "157.49.184.46", 
+  "url": "https://httpbin.org/get"
+}

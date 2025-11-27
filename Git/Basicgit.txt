@@ -1,0 +1,337 @@
+Basic Git workflow has 3 steps
+
+1. Working Directory
+2. Staging area -> is a place where you can preview your commit It is a temporary place for storing file 
+3. Git Repository
+
+
+#--------------------------------------------------------------------------------------------------#
+                                Commands for using Git
+
+
+1. git add -> This Command helps to add files to staging area
+
+--------------------------After having files to the staging area---------------------------------
+2. git commit -> This Command saves files to the repository with commit message 
+
+
+#-------------Command for checking status of git-------------------------------------------------#
+3. git status -> This command helps to find the state of repository
+
+#-----------------------------------------------------------------------------------------------4. 4. (use "git rm --cached <file>..." to unstage)
+
+
+git commit -m "Initial Commit"  -> (-m) indicates message
+
+
+#--------------------------------Command to see all the commits-----------------------------------#
+5. git log
+
+Output:
+
+    commit d430e33478499bf0e8a54447aa0f43658495ccc6 (HEAD -> master)
+    Author: Abhishek <abhishekdwivedi.connect@gmail.com>
+    Date:   Fri Nov 21 22:54:02 2025 +0530
+
+        Initial Commit
+
+#--------------------------------------------------------------------------------------------------#
+6. git log
+commit 5ca46575578528dadbc99635cf1e3ab443265b3c (HEAD -> master)
+Author: Abhishek <abhishekdwivedi.connect@gmail.com>
+Date:   Fri Nov 21 23:02:02 2025 +0530
+
+    Redesigned Homepage
+
+commit d430e33478499bf0e8a54447aa0f43658495ccc6
+Author: Abhishek <abhishekdwivedi.connect@gmail.com>
+Date:   Fri Nov 21 22:54:02 2025 +0530
+
+    Initial Commit
+
+#--------------------------------------------------------------------------------------------------#
+7. git log --oneline
+5ca4657 (HEAD -> master) Redesigned Homepage
+d430e33 Initial Commit
+
+
+#------------------------------------------------------------------------------------------------#
+                                    Command to see what changes done in codebase
+
+8. git diff
+
+Example:
+        diff --git a/index.html b/index.html
+        index 85382bd..399bc58 100644
+        --- a/index.html
+        +++ b/index.html
+        @@ -293,6 +293,7 @@
+            <footer class="footer">
+                <div class="container">
+                    <p>&copy; 2025 Abhishek Dwivedi. Crafted with Detailing.</p>
+        +            <p>Copywright all rights reserved</p>
+                </div>
+            </footer>
+
+#---------------------------------Restoring code to previous checkpoint------------------#
+9. git restore <filename>    ->(Be very careful while restoring because it undo all changes)
+
+
+#--------------------To undo redo the restored changes------------------------------------#
+10. (use "git restore --staged <file>..." to unstage)
+* After restoring staged file it is compulsary to run (git restore <filename>) to see restored cheanges to be reflected in the codebase
+
+
+#-------------------To see the changes between the previos commit and initial one------------#
+11. git diff HEAD~1 HEAD
+
+Output:
+            diff --git a/script.js b/script.js
+            index 47f846b..155de4b 100644
+            --- a/script.js
+            +++ b/script.js
+            @@ -205,5 +205,5 @@ window.addEventListener('scroll', () => {
+                });
+            });
+
+            -console.log('%c🚀 Portfolio Loaded Successfully!', 'color: #6366f1; font-size: 20px; font-weight: bold;');
+            +console.log('%cPortfolio Loaded Successfully!', 'color: #6366f1; font-size: 20px; font-weight: bold;');
+            console.log('%cDetailing by Abhishek Dwivedi', 'color: #8b5cf6; font-size: 14px;');
+
+
+#---------------------------------------------- Restore ------------------------------------#
+To restore all file changes at once use this  command
+12. git restore .
+
+
+# Warning # : This permanently discards uncommited changes
+
+#-------------------------------Ammend the last commit---------------------------------------#
+Make changes to already commited one commit
+13. git commit --amend -m "Previous commit message"
+
+#--------------------------------Reset to a previous commit----------------------------------#
+Soft Reset
+Mixed Reset -> git reset HEAD~1
+
+Hard Reset -> --hard permanently deletes uncommited work
+
+14. git reset HEAD~1 -> By this command we go one commit back
+
+
+#-------------------------------Removing files from git------------------------------------#
+
+15. git rm about.html
+
+Output:
+
+            rm 'about.html'
+
+            abhis@RadheShyam MINGW64 ~/Desktop/Automation (master)
+            $ git status
+            On branch master
+            Changes to be committed:
+            (use "git restore --staged <file>..." to unstage)
+                    deleted:    about.html
+
+
+            abhis@RadheShyam MINGW64 ~/Desktop/Automation (master)
+
+
+
+
+16. git restore --staged about.html
+
+Output:
+
+                abhis@RadheShyam MINGW64 ~/Desktop/Automation (master)
+                $ git status
+                On branch master
+                Changes not staged for commit:
+                (use "git add/rm <file>..." to update what will be committed)
+                (use "git restore <file>..." to discard changes in working directory)
+                        deleted:    about.html
+
+                no changes added to commit (use "git add" and/or "git commit -a")
+
+                abhis@RadheShyam MINGW64 ~/Desktop/Automation (master)
+                $ git restore about.html
+
+                abhis@RadheShyam MINGW64 ~/Desktop/Automation (master)
+                $ git status
+                On branch master
+                nothing to commit, working tree clean
+
+
+17. git rm --cached about.html
+
+Output:
+
+
+                rm 'about.html'
+
+                abhis@RadheShyam MINGW64 ~/Desktop/Automation (master)
+                $ git status
+                On branch master
+                Changes to be committed:
+                (use "git restore --staged <file>..." to unstage)
+                        deleted:    about.html
+
+                Untracked files:
+                (use "git add <file>..." to include in what will be committed)
+                        about.html
+
+
+
+#===================================Moving and renaming file====================================#
+18. git mv important.log imp.log  -> command to rename file
+
+
+Output:
+
+                abhis@RadheShyam MINGW64 ~/Desktop/Automation (master)
+                $ git status
+                On branch master
+                Changes to be committed:
+                (use "git restore --staged <file>..." to unstage)
+                        renamed:    important.log -> imp.log
+
+
+#---------------------------------Branches in git-------------------------------------------------#
+By Default you are at the master brach that is useful for production code 
+
+
+19. git switch -c ui-revolution
+Output:
+
+            Switched to a new branch 'ui-revolution'
+
+ Command: git branch
+        Output :
+                    master
+                    * ui-revolution
+
+
+
+##################################################################################################
+abhis@RadheShyam MINGW64 ~/Desktop/Automation (ui-revolution)
+$ git status
+On branch ui-revolution
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        deleted:    imp.log
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+abhis@RadheShyam MINGW64 ~/Desktop/Automation (ui-revolution)
+$ git status
+On branch ui-revolution
+nothing to commit, working tree clean
+
+abhis@RadheShyam MINGW64 ~/Desktop/Automation (ui-revolution)
+$ git status
+On branch ui-revolution
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        README.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+abhis@RadheShyam MINGW64 ~/Desktop/Automation (ui-revolution)
+$ git add .
+
+abhis@RadheShyam MINGW64 ~/Desktop/Automation (ui-revolution)
+$ git commit -m "Added readme"
+[ui-revolution a629877] Added readme
+ 1 file changed, 23 insertions(+)
+ create mode 100644 README.md
+
+abhis@RadheShyam MINGW64 ~/Desktop/Automation (ui-revolution)
+$ git log --oneline
+a629877 (HEAD -> ui-revolution) Added readme
+0e5a6da (master) Renamed the log file
+34071c1 Added about to gitignore
+1aceaf6 Removed about.html
+05021e6 Added about.html
+41af0ac Added gitignore
+2799f4e Reduced line of context
+d7ff708 Redesigned Script.js
+5ca4657 Redesigned Homepage
+d430e33 Initial Commit
+
+abhis@RadheShyam MINGW64 ~/Desktop/Automation (ui-revolution)
+$ git status
+On branch ui-revolution
+nothing to commit, working tree clean
+
+abhis@RadheShyam MINGW64 ~/Desktop/Automation (ui-revolution)
+$ git switch master
+Switched to branch 'master'
+
+abhis@RadheShyam MINGW64 ~/Desktop/Automation (master)
+$ git log --oneline
+0e5a6da (HEAD -> master) Renamed the log file
+34071c1 Added about to gitignore
+1aceaf6 Removed about.html
+05021e6 Added about.html
+41af0ac Added gitignore
+2799f4e Reduced line of context
+d7ff708 Redesigned Script.js
+5ca4657 Redesigned Homepage
+d430e33 Initial Commit
+
+
+
+
+
+#-------------------------Merging Branches and resolving merge conflicts-------------------------#
+20. git merge <branch_name>
+
+#-------------------------To delete the branch----------------------------------------------------#
+21. git branch -d ui-revolution
+
+
+22. git checkout --ours main.py
+23 . git checkout --theirs main.py
+
+
+#-----------------------Github---------------------------------------------#
+Github is a git repository hosting service helps you to host repository service 
+Platforms:
+        bitbucket
+        gitlab               
+
+
+#----------------------To clone an existing repository---------------------------#
+use commands:
+
+24.  git remote add origin https://github.com/abhishekdwivedi8/git-tutorial.git
+
+To see the branches 
+
+25.  git remote -v
+origin  https://github.com/abhishekdwivedi8/git-tutorial.git (fetch)
+origin  https://github.com/abhishekdwivedi8/git-tutorial.git (push)
+
+# To push updation to remote repository use command :
+26. git push -u origin main
+
+
+
+#----------------------------------Git Stash----------------------------------------#
+
+
+Command to Reload window of vs code through keyboard:
+(Ctrl + Shift + P)
+
+27. git stash apply
+28. git stash pop
+29. git stash list
+
+
+To restore particular and apply that stash then run this command :
+
+30. git stash apply stash@{1}
+
+Git stash is a way to keep your changes in a brach in a temporary state and store it somewhere
